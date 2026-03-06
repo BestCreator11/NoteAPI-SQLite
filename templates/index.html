@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Доска заметок</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Доска заметок</h1>
+    <a href="{{ request.url_for('show_add_form') }}">Добавить заметку</a>
+  </header>
+
+  <main>
+    {% if notes and notes|length > 0 %}
+      <ul class="notes-list">
+        {% for note in notes %}
+          <li class="note-item">
+            <a class="note-link" href="{{ request.url_for('show_note_by_id', note_id=note.id) }}">Заметка #{{ note.id }}</a>
+            <small class="note-meta">{{ note.created_at if note.created_at is defined else '' }}</small>
+
+            <a class="edit-link" href="{{ request.url_for('show_edit_form', note_id=note.id) }}">[редактировать]</a>
+
+            <form class="inline-form" action="{{ request.url_for('delete_note', note_id=note.id) }}" method="post" onsubmit="return confirm('Удалить заметку #' + {{note.id}} + '?');">
+              <button type="submit">Удалить</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Пока нет заметок. Создайте первую!</p>
+    {% endif %}
+  </main>
+</body>
+</html>

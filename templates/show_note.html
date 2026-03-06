@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Заметка #{{ note_id }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h2>Заметка #{{ note_id }}</h2>
+    <article class="note-content">
+      <pre>{{ note.content }}</pre>
+    </article>
+    <p class="meta">{{ note.created_at if note.created_at is defined else '' }}</p>
+
+    <p>
+      <a href="{{ request.url_for('show_edit_form', note_id=note_id) }}">Редактировать</a>
+      &nbsp;|&nbsp;
+      <a href="{{ request.url_for('home_page') }}">К списку</a>
+    </p>
+
+    <form action="{{ request.url_for('delete_note', note_id=note_id) }}" method="post" onsubmit="return confirm('Удалить заметку #' + {{note_id}} + '?');">
+      <button type="submit">Удалить</button>
+    </form>
+  </main>
+</body>
+</html>
